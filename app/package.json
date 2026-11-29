@@ -1,0 +1,43 @@
+{
+  "name": "aschenmond",
+  "productName": "Aschenmond",
+  "version": "1.0.0",
+  "description": "Gothic-Actionspiel – ein Spiel von Sadaukar und JudasIscariot",
+  "author": "Sadaukar und JudasIscariot",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --linux AppImage --x64 --publish never"
+  },
+  "build": {
+    "appId": "de.sadaukar.aschenmond",
+    "productName": "Aschenmond",
+    "files": [
+      "main.js",
+      "icon.png",
+      "build/**"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "icon": "icon.png",
+      "category": "Game",
+      "synopsis": "Gothic-Actionspiel",
+      "artifactName": "Aschenmond-x86_64.AppImage"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Sadaukar",
+        "repo": "Aschenmond"
+      }
+    ],
+    "afterPack": "./afterpack.js"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "repository": "https://github.com/Sadaukar/Aschenmond",
+  "desktopName": "aschenmond.desktop"
+}

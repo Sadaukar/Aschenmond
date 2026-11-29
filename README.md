@@ -4,7 +4,16 @@ Ein kurzes Gothic-Actionspiel aus der Vogelperspektive – schnelle Hiebe, Auswe
 
 ## Spielen
 
-`index.html` im Browser öffnen. Keine Installation, kein Server, keine Abhängigkeiten.
+**Linux (AppImage):** [Aschenmond-x86_64.AppImage herunterladen](https://github.com/Sadaukar/Aschenmond/releases/latest/download/Aschenmond-x86_64.AppImage), dann:
+
+```bash
+chmod +x Aschenmond-x86_64.AppImage
+./Aschenmond-x86_64.AppImage
+```
+
+Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollbild um. Das AppImage wird nach jeder Änderung am Spiel automatisch neu gebaut.
+
+**Im Browser:** `index.html` öffnen. Keine Installation, kein Server, keine Abhängigkeiten.
 
 ## Steuerung
 
@@ -17,6 +26,10 @@ Ein kurzes Gothic-Actionspiel aus der Vogelperspektive – schnelle Hiebe, Auswe
 | Bluttrank | E (oder Q) |
 | Testmenü | T (auf dem Titelbildschirm) |
 | Zurück zum Titel | Esc |
+| Ton an/aus | M |
+| Grafikstufe | G |
+| Musikzimmer | J (auf dem Titelbildschirm) |
+| Vollbild (AppImage) | F11 |
 
 ## Inhalt
 

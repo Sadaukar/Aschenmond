@@ -1,0 +1,47 @@
+name: AppImage bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app/**'
+      - '.github/workflows/appimage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: appimage
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        working-directory: app
+        run: npm ci
+
+      - name: AppImage bauen
+        working-directory: app
+        run: npm run dist
+
+      - name: Release "aktuell" erneuern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete aktuell --yes --cleanup-tag || true
+          gh release create aktuell app/dist/Aschenmond-x86_64.AppImage \
+            --title "Aschenmond – aktueller Stand" \
+            --notes "Automatisch gebaut aus Commit ${GITHUB_SHA::7} am $(date -u '+%d.%m.%Y, %H:%M') UTC. Herunterladen, ausführbar machen (chmod +x Aschenmond-x86_64.AppImage) und starten." \
+            --latest

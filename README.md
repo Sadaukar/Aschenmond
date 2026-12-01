@@ -23,7 +23,8 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 | Zielen | Maus |
 | Hieb | Linksklick (oder J) |
 | Ausweichen (Scharfrichter: Eiserne Andacht) | Leertaste oder Rechtsklick |
-| Jäger wählen | Klick, 1–3 oder Pfeiltasten + Enter |
+| Jäger wählen | Klick, 1–3 oder Pfeiltasten links/rechts + Enter |
+| Geschlecht m / w / d | Schalter auf der Karte oder Pfeiltasten hoch/runter |
 | Bluttrank | E (oder Q) |
 | Testmenü | T (auf dem Titelbildschirm) |
 | Zurück zum Titel | Esc |
@@ -34,7 +35,7 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 
 ## Jäger
 
-Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Knochensäge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei blau schimmernde Dolche, Doppelhieb, weite Rolle, weniger Leben) oder **Der Scharfrichter** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
+Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Knochensäge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei blau schimmernde Dolche, Doppelhieb, weite Rolle, weniger Leben) oder **Der Scharfrichter** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit). Für jeden Jäger lässt sich m / w / d einstellen; das ändert Name und Porträt, nicht die Werte.
 
 ## Inhalt
 

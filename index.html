@@ -696,7 +696,10 @@ function body(t,fl){const s=sprite(t);if(fl){ctx.drawImage(s.w,-90,-90,180,180);
   ctx.drawImage(litSprite(t,s,b),-90,-90,180,180)}
 
 /* ---------- Jäger-Porträts (Auswahlbildschirm) ---------- */
-const PORT={},PW=260,PH=290;
+const PORT={},PW=260,PH=290,PSK=[[1,.9,.95],[1.08,.94,1],[1,.92,.96]];let PSX=0;
+function pSX(g,i){const k=PSK[i][PSX];g.save();g.translate(130,0);g.scale(k,1);g.translate(-130,0)}
+function pLock(g,pts,c0,c1){pFill(g,pts,pLG(g,pts[0][0],pts[0][1],pts[pts.length>>1][0],pts[pts.length>>1][1],[c0,c1]))}
+function pHairStr(g,col,list){pLines(g,col,.6,list)}
 function pSm(g,pts){const n=pts.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s=m(pts[n-1],pts[0]);g.beginPath();g.moveTo(s[0],s[1]);for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);g.quadraticCurveTo(p[0],p[1],q[0],q[1])}g.closePath()}
 function pPoly(g,pts){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath()}
 function pLG(g,x0,y0,x1,y1,c){const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q}
@@ -733,7 +736,7 @@ function pDagger(g,L){const sh=()=>{g.beginPath();g.moveTo(-3.8,9);g.lineTo(3.8,
   g.strokeStyle='rgba(120,200,255,.35)';g.lineWidth=.8;for(let i=0;i<3;i++){const b0=bz(R2(.2,.5)),b1=bz(R2(.6,.95)),sd=i%2?1:-1;g.beginPath();g.moveTo(sd*3,b0[1]);g.quadraticCurveTo(sd*R2(9,14),(b0[1]+b1[1])/2,sd*R2(2,5),b1[1]);g.stroke()}
   g.restore()}
 const PDRAW=[
- g=>{/* Der Aschenjäger */pBg(g,'#1e1420');pShadow(g,130,62);
+ g=>{/* Der Aschenjäger */pBg(g,'#1e1420');pShadow(g,130,62);pSX(g,0);
   pFill(g,[[150,96],[178,104],[206,132],[226,170],[232,214],[220,236]].concat(pTatter(176,224,232,16,8,3)).concat([[170,200],[160,130]]),pLG(g,150,90,230,240,['#1a1c2a','#0a0a12']));
   pLines(g,'rgba(0,0,0,.45)',1,[[170,120,190,160,205,226],[160,130,176,180,186,232]]);
   for(const L of [[112,206,124,278],[136,206,148,278]]){pFill(g,[[L[0],L[1]],[L[2],L[1]],[L[2]+1,L[3]-10],[L[2]+5,L[3]],[L[0]-3,L[3]],[L[0],L[3]-10]],pLG(g,L[0],0,L[2],0,['#2a2a34','#0e0e14']),false);
@@ -766,12 +769,16 @@ const PDRAW=[
   g.fillStyle='#1a1418';g.fillRect(124,78,12,16);
   pFill(g,[[116,74],[144,74],[148,90],[140,96],[120,96],[112,90]],pLG(g,112,74,148,96,['#9a2e26','#4a120e']));pLines(g,'rgba(30,6,4,.6)',.8,[[118,84,130,88,142,84],[118,90,130,93,142,90]]);
   pFill(g,[[142,86],[160,90],[184,84],[204,92],[196,98],[180,94],[160,98],[144,94]],pLG(g,142,86,204,96,['#8e2a22','#4a120e']));
+  if(PSX===1){pLock(g,[[120,55],[108,68],[103,94],[98,124],[111,131],[118,104],[123,76]],'#3a2226','#120a0c');pLock(g,[[140,55],[152,68],[157,94],[162,124],[149,131],[142,104],[137,76]],'#3a2226','#120a0c');
+    pHairStr(g,'rgba(190,130,120,.3)',[[115,66,109,96,106,122],[145,66,151,96,154,122],[118,70,114,100,112,124]])}
+  else if(PSX===2){pLock(g,[[120,55],[109,67],[105,86],[111,98],[119,91],[123,74]],'#3a2226','#120a0c');pLock(g,[[140,55],[151,67],[155,86],[149,98],[141,91],[137,74]],'#3a2226','#120a0c');
+    pHairStr(g,'rgba(190,130,120,.3)',[[115,64,110,80,112,94],[145,64,150,80,148,94]])}
   g.fillStyle=pLG(g,118,56,142,78,['#3a3446','#16141c']);g.beginPath();g.ellipse(130,68,13,13,0,0,TAU);g.fill();g.fillStyle='#0a0a0e';g.fillRect(119,66,22,6);g.fillStyle='rgba(220,180,140,.35)';g.fillRect(123,68,4,1.5);g.fillRect(133,68,4,1.5);
   pFill(g,[[96,64],[130,46],[166,64],[150,66],[130,60],[110,66]],pLG(g,96,46,166,66,['#2e2a38','#100e16']),false);pFill(g,[[110,62],[111,46],[118,38],[142,38],[149,46],[150,62],[130,58]],pLG(g,110,36,150,62,['#3a3446','#16141c']));
   g.fillStyle='#5a1e1e';g.fillRect(114,54,32,3);g.strokeStyle='rgba(220,210,230,.5)';g.lineWidth=1.2;g.beginPath();g.moveTo(96,64);g.lineTo(130,46);g.stroke();
   g.fillStyle='#d8d0c4';pSm(g,[[144,50],[160,34],[172,24],[166,36],[150,52]]);g.fill();
-  pFog(g)},
- g=>{/* Die Klingentänzerin */pBg(g,'#141c1c');pShadow(g,126,58);
+  g.restore();pFog(g)},
+ g=>{/* Die Klingentänzerin */pBg(g,'#141c1c');pShadow(g,126,58);pSX(g,1);
   pFill(g,[[110,214],[120,214],[112,250],[102,276],[90,278],[96,262],[104,236]],pLG(g,90,214,120,278,['#2c2622','#0e0c0a']));
   pFill(g,[[134,214],[146,214],[150,240],[160,272],[170,276],[156,280],[146,262],[138,236]],pLG(g,134,214,170,280,['#2c2622','#0e0c0a']));
   g.fillStyle='#4a3a28';g.fillRect(100,248,12,3);g.fillRect(146,250,12,3);
@@ -796,8 +803,11 @@ const PDRAW=[
   g.fillStyle=pLG(g,120,58,140,82,['#ece6da','#a49c8e']);pSm(g,[[120,62],[140,62],[142,74],[136,84],[124,84],[118,74]]);g.fill();
   g.fillStyle='#0a0808';pPoly(g,[[122,68],[129,69],[128,72],[122,71]]);g.fill();pPoly(g,[[138,68],[131,69],[132,72],[138,71]]);g.fill();
   g.strokeStyle='rgba(60,50,40,.6)';g.lineWidth=.6;g.beginPath();g.moveTo(130,74);g.lineTo(130,84);g.stroke();g.fillStyle='rgba(120,10,16,.6)';g.fillRect(123,72,1,6);
-  pFog(g)},
- g=>{/* Der Scharfrichter */pBg(g,'#1c160e');pShadow(g,126,70);
+  if(PSX===1){pLock(g,[[118,66],[115,80],[113,100],[112,116],[117,114],[119,96],[121,74]],'#3a2c2a','#140e0e');pLock(g,[[142,66],[145,80],[147,100],[148,116],[143,114],[141,96],[139,74]],'#3a2c2a','#140e0e');
+    pHairStr(g,'rgba(200,170,160,.35)',[[117,74,115,96,114,112],[143,74,145,96,146,112]])}
+  else if(PSX===2){pLock(g,[[118,66],[115,78],[115,90],[119,88],[121,74]],'#3a2c2a','#140e0e');pLock(g,[[142,66],[145,78],[145,90],[141,88],[139,74]],'#3a2c2a','#140e0e')}
+  g.restore();pFog(g)},
+ g=>{/* Der Scharfrichter */pBg(g,'#1c160e');pShadow(g,126,70);pSX(g,2);
   for(const L of [[106,214,122,278],[134,214,150,278]]){pFill(g,[[L[0],L[1]],[L[2],L[1]],[L[2]+2,L[3]-12],[L[2]+6,L[3]],[L[0]-4,L[3]],[L[0]-1,L[3]-12]],pLG(g,L[0],0,L[2],0,['#2e2a24','#100e0a']),false);
     g.fillStyle='#5a4a30';g.fillRect(L[0]-2,L[1]+44,L[2]-L[0]+4,4)}
   const coat=[[92,100],[164,100],[176,150],[184,210],[188,252]].concat(pTatter(70,188,252,10,12,3)).concat([[70,252],[76,210],[82,150]]);
@@ -831,24 +841,29 @@ const PDRAW=[
   g.fillStyle='#6a1a1e';for(let i=0;i<5;i++){g.beginPath();g.moveTo(194,78);g.quadraticCurveTo(190-i*2,92,186-i*3+R2(-2,2),104);g.lineTo(188-i*3,104);g.quadraticCurveTo(193-i*2,92,196,78);g.fill()}
   g.fillStyle='#1a1612';g.fillRect(122,80,16,18);
   g.fillStyle=pLG(g,116,62,144,94,['#4a3e30','#1a160e']);g.beginPath();g.ellipse(130,76,15,16,0,0,TAU);g.fill();
-  g.fillStyle=pLG(g,116,64,144,96,['#5a4434','#2e2218','#140e0a']);pSm(g,[[117,66],[143,66],[145,80],[140,90],[130,95],[120,90],[115,80]]);g.fill();g.fillStyle=pLG(g,118,80,142,98,['#241a12','#0c0806']);pSm(g,[[116,80],[124,84],[130,83],[136,84],[144,80],[142,92],[134,99],[126,99],[118,92]]);g.fill();pLines(g,'rgba(70,52,36,.6)',.6,[[120,86,121,92,123,96],[126,88,126,94,127,98],[134,88,134,94,133,98],[140,86,139,92,137,96]]);g.strokeStyle='rgba(150,110,80,.35)';g.lineWidth=.6;g.beginPath();g.moveTo(127,77);g.lineTo(130,80);g.lineTo(133,77);g.stroke();
+  g.fillStyle=pLG(g,116,64,144,96,['#5a4434','#2e2218','#140e0a']);pSm(g,[[117,66],[143,66],[145,80],[140,90],[130,95],[120,90],[115,80]]);g.fill();if(!PSX){g.fillStyle=pLG(g,118,80,142,98,['#241a12','#0c0806']);pSm(g,[[116,80],[124,84],[130,83],[136,84],[144,80],[142,92],[134,99],[126,99],[118,92]]);g.fill();pLines(g,'rgba(70,52,36,.6)',.6,[[120,86,121,92,123,96],[126,88,126,94,127,98],[134,88,134,94,133,98],[140,86,139,92,137,96]]);}else{g.fillStyle='rgba(20,12,8,.5)';pSm(g,[[118,84],[142,84],[138,92],[130,96],[122,92]]);g.fill();g.fillStyle='rgba(70,26,24,.85)';g.beginPath();g.ellipse(130,89,3.6,1.2,0,0,TAU);g.fill();
+    g.strokeStyle='rgba(150,110,80,.3)';g.lineWidth=.6;g.beginPath();g.moveTo(124,94);g.quadraticCurveTo(130,97,136,94);g.stroke();
+    pLock(g,[[115,64],[113,76],[114,90],[118,86],[119,70]],'#2e2016','#0e0a06');pLock(g,[[145,64],[147,76],[146,90],[142,86],[141,70]],'#2e2016','#0e0a06');
+    if(PSX===1){for(let k=0;k<8;k++){const y=82+k*8.5,x=147+k*.9+(k%2?1.6:-1.6);g.fillStyle=pLG(g,x-4,y-4,x+4,y+4,['#4a3424','#140c06']);g.beginPath();g.ellipse(x,y,3.8-k*.15,5,k%2?.5:-.5,0,TAU);g.fill();g.strokeStyle='rgba(200,150,110,.25)';g.lineWidth=.5;g.beginPath();g.moveTo(x-2,y-2);g.lineTo(x+1.5,y+2);g.stroke()}
+      g.fillStyle='#6a1a1e';g.fillRect(153,150,5,3);pLines(g,'#6a1a1e',1,[[155,153,154,158,152,162],[156,153,157,158,158,162]])}}
+  g.strokeStyle='rgba(150,110,80,.35)';g.lineWidth=.6;g.beginPath();g.moveTo(127,77);g.lineTo(130,80);g.lineTo(133,77);g.stroke();
   g.fillStyle='#0a0806';g.fillRect(117,68,26,6);g.fillStyle='rgba(220,170,90,.55)';g.fillRect(121,70,4,1.5);g.fillRect(135,70,4,1.5);
   g.fillStyle=pLG(g,78,50,182,70,['#3a3226','#120e08']);pSm(g,[[76,66],[100,54],[130,50],[160,54],[184,66],[160,72],[130,70],[100,72]]);g.fill();
   pFill(g,[[110,58],[112,36],[130,30],[148,36],[150,58],[130,62]],pLG(g,110,30,150,62,['#4a4030','#1a160e']));g.fillStyle='#6a5030';g.fillRect(110,52,40,4);
   g.strokeStyle='rgba(230,210,180,.45)';g.lineWidth=1.2;g.beginPath();g.moveTo(78,66);g.quadraticCurveTo(100,54,130,51);g.stroke();
-  pFog(g)}];
-function portrait(i){if(PORT[i])return PORT[i];const S=3,c=document.createElement('canvas');c.width=PW*S;c.height=PH*S;const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);try{PDRAW[i](g)}catch(_){}return PORT[i]=c}
+  g.restore();pFog(g)}];
+function portrait(i){const sx=SEX[i],key=i*3+sx;if(PORT[key])return PORT[key];PSX=sx;const S=3,c=document.createElement('canvas');c.width=PW*S;c.height=PH*S;const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);try{PDRAW[i](g)}catch(_){}return PORT[key]=c}
 /* ---------- Zustand ---------- */
 let mode='title',modeT=0,P=null,E=[],SH=[],RG=[],FZ=[],PT=[],wave=0,clearT=0,banner={s:'',t:0},shake=0,hitstop=0,time=0,ash=0,deaths=0,runT=0,bon=0,waitUp=false,cheat=false,fzT=0,ALLY=null,pact=null,NAVA=null,NAVX=null,allyFell=false,allyTg=null,allyDied=false;
 const TS={w:0,ash:0,bon:0,god:false,p2:false,pact:true};
 const HUNTERS=[
-  {spr:'P',name:'Der Aschenjäger',sub:'Knochensäge und Pistole',hp:1,st:1,dmg:1,reach:60,arc:1.15,cost:1,ev:'dodge',dsp:1,dinv:.22,
+  {spr:'P',name:'Der Aschenjäger',nm:['Der Aschenjäger','Die Aschenjägerin','Aschenjäger:in'],sub:'Knochensäge und Pistole',hp:1,st:1,dmg:1,reach:60,arc:1.15,cost:1,ev:'dodge',dsp:1,dinv:.22,
     info:['Leben 100 %  ·  Ausdauer 100 %','Säge: mittlere Reichweite','Rolle mit kurzer Unverwundbarkeit','Ausgewogen, für jede Nacht']},
-  {spr:'P2',name:'Die Klingentänzerin',sub:'Zwei Klingen',hp:.95,st:1.05,dmg:.97,reach:50,arc:1.25,cost:1,ev:'dodge',dsp:1.05,dinv:.26,twin:1,
+  {spr:'P2',name:'Die Klingentänzerin',nm:['Der Klingentänzer','Die Klingentänzerin','Klingentänzer:in'],sub:'Zwei Klingen',hp:.95,st:1.05,dmg:.97,reach:50,arc:1.25,cost:1,ev:'dodge',dsp:1.05,dinv:.26,twin:1,
     info:['Leben 95 %  ·  Ausdauer 105 %','Doppelhieb: rechts, dann links','Kürzer, je Klinge 3 % weniger Schaden','Rolle 5 % weiter, ganz unverwundbar']},
-  {spr:'P3',name:'Der Scharfrichter',sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.05,reach:78,arc:1.15,cost:1.03,ev:'ward',
+  {spr:'P3',name:'Der Scharfrichter',nm:['Der Scharfrichter','Die Scharfrichterin','Scharfrichter:in'],sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.05,reach:78,arc:1.15,cost:1.03,ev:'ward',
     info:['Leben 105 %  ·  Hiebe +3 % Ausdauer','Hellebarde: große Reichweite, +5 %','Kein Ausweichen, dafür Eiserne Andacht:','1,5 s unverwundbar (5 s Abklingzeit)']}];
-let HI=0;try{const j=+localStorage.getItem('aschenmond.jaeger');if(HUNTERS[j])HI=j}catch(_){}let HC=HUNTERS[HI],selI=HI;
+let HI=0;try{const j=+localStorage.getItem('aschenmond.jaeger');if(HUNTERS[j])HI=j}catch(_){}let HC=HUNTERS[HI],selI=HI,SEX=[0,1,0];try{const a=JSON.parse(localStorage.getItem('aschenmond.geschlecht')||'null');if(Array.isArray(a)&&a.length===3&&a.every(v=>v===0||v===1||v===2))SEX=a}catch(_){}
 const PMAX=()=>(100+bon)*HC.hp,STMAX=()=>100*HC.st;
 const WAVES=[{lv:1,n:'Die Aschengasse',e:['g','g','g']},{lv:1,n:'Fackeln im Nebel',e:['g','g','t','t']},{lv:1,n:'Der Schlächter',e:['b','g','g','t']},{lv:1,n:'Der Glockenwolf',e:['w'],boss:1},
   {lv:2,n:'Die versunkene Kapelle',e:['g','g','g','t','t']},{lv:2,n:'Wache der Stille',e:['b','t','t','g','g']},{lv:2,n:'Die Aschenäbtissin',e:['a'],boss:1},
@@ -922,12 +937,14 @@ function testBtns(){const b=[],row=(y,w,items,key)=>{const x0=W/2-(items.length*
   b.push({x:285,y:390,w:165,h:34,label:'Unverwundbar: '+(TS.god?'an':'aus'),sel:TS.god,fn:()=>{TS.god=!TS.god}});
   b.push({x:460,y:390,w:165,h:34,label:'Boss Phase 2: '+(TS.p2?'an':'aus'),sel:TS.p2,fn:()=>{TS.p2=!TS.p2}});
   b.push({x:635,y:390,w:165,h:34,label:'Pakt: '+(TS.pact?'ja':'nein'),sel:TS.pact,fn:()=>{TS.pact=!TS.pact}});
-  HUNTERS.forEach((h,i)=>b.push({x:272+i*176,y:436,w:166,h:30,label:h.name.replace(/^(Der|Die) /,''),sel:HI===i,fn:()=>{HI=i;HC=h;try{localStorage.setItem('aschenmond.jaeger',i)}catch(_){}}}));
+  HUNTERS.forEach((h,i)=>b.push({x:272+i*176,y:436,w:166,h:30,label:h.nm[SEX[i]].replace(/^(Der|Die) /,''),sel:HI===i,fn:()=>{HI=i;HC=h;try{localStorage.setItem('aschenmond.jaeger',i)}catch(_){}}}));
   b.push({x:345,y:484,w:180,h:36,label:'Starten',sel:true,fn:()=>begin(TS.w,true)});
   b.push({x:545,y:484,w:130,h:36,label:'Zurück',sel:false,fn:()=>{mode='title';modeT=0}});
   return b}
 function act(){if(mode==='title'){mode='select';modeT=0;selI=HI}else if(modeT>.9){if(mode==='dead')retry();else if(mode==='win'){mode='select';modeT=0;selI=HI}}}
 const CARD=i=>({x:62+i*286,y:74,w:264,h:450});
+const SWB=i=>{const c=CARD(i);return{x:c.x+c.w/2-48,y:c.y+268,w:96,h:24}};
+function setSex(i,k){if(SEX[i]===k)return;SEX[i]=k;try{localStorage.setItem('aschenmond.geschlecht',JSON.stringify(SEX))}catch(_){}tone(330+k*60,.08,'triangle',.05)}
 function chooseHunter(i){HI=i;HC=HUNTERS[i];try{localStorage.setItem('aschenmond.jaeger',i)}catch(_){}tone(196,1.2,'sine',.1);begin()}
 
 /* ---------- Eingabe ---------- */
@@ -940,7 +957,7 @@ addEventListener('keydown',e=>{K[e.code]=1;
   if(e.code==='Escape'){if(mode!=='title'){mode='title';modeT=0}return}
   if(mode==='test'){if(e.code==='Enter')begin(TS.w,true);return}
   if(mode==='select'){if(modeT<.25)return;if(e.code==='Digit1'||e.code==='Numpad1')chooseHunter(0);else if(e.code==='Digit2'||e.code==='Numpad2')chooseHunter(1);else if(e.code==='Digit3'||e.code==='Numpad3')chooseHunter(2);
-    else if(e.code==='ArrowLeft'||e.code==='KeyA')selI=(selI+2)%3;else if(e.code==='ArrowRight'||e.code==='KeyD')selI=(selI+1)%3;else if(e.code==='Enter'||e.code==='Space')chooseHunter(selI);return}
+    else if(e.code==='ArrowLeft'||e.code==='KeyA')selI=(selI+2)%3;else if(e.code==='ArrowRight'||e.code==='KeyD')selI=(selI+1)%3;else if(e.code==='ArrowUp'||e.code==='KeyW')setSex(selI,(SEX[selI]+2)%3);else if(e.code==='ArrowDown'||e.code==='KeyS')setSex(selI,(SEX[selI]+1)%3);else if(e.code==='Enter'||e.code==='Space')chooseHunter(selI);return}
   if(mode==='title'&&e.code==='KeyT'){mode='test';modeT=0;return}
   if(mode==='title'&&e.code==='KeyJ'){mode='juke';modeT=0;return}
   if(mode==='juke')return;
@@ -954,7 +971,7 @@ addEventListener('blur',()=>{for(const k in K)K[k]=0});
 function pos(e){const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*W;mouse.y=(e.clientY-r.top)/r.height*H}
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pos(e)});
 cv.addEventListener('pointerdown',e=>{initAudio();
-  if(mode==='select'){pos(e);if(e.pointerType==='touch')setTouch();if(modeT<.25)return;for(let i=0;i<3;i++){const c=CARD(i);if(mouse.x>c.x&&mouse.x<c.x+c.w&&mouse.y>c.y&&mouse.y<c.y+c.h){chooseHunter(i);break}}return}
+  if(mode==='select'){pos(e);if(e.pointerType==='touch')setTouch();if(modeT<.25)return;for(let i=0;i<3;i++){const b=SWB(i);if(mouse.x>b.x&&mouse.x<b.x+b.w&&mouse.y>b.y-4&&mouse.y<b.y+b.h+4){selI=i;setSex(i,clamp(Math.floor((mouse.x-b.x)/(b.w/3)),0,2));return}}for(let i=0;i<3;i++){const c=CARD(i);if(mouse.x>c.x&&mouse.x<c.x+c.w&&mouse.y>c.y&&mouse.y<c.y+c.h){chooseHunter(i);break}}return}
   if(mode==='juke'){pos(e);if(e.pointerType==='touch')setTouch();for(const b of jukeBtns())if(mouse.x>b.x&&mouse.x<b.x+b.w&&mouse.y>b.y&&mouse.y<b.y+b.h){b.fn();break}return}
   if(mode==='test'){pos(e);if(e.pointerType==='touch')setTouch();for(const b of testBtns())if(mouse.x>b.x&&mouse.x<b.x+b.w&&mouse.y>b.y&&mouse.y<b.y+b.h){b.fn();break}return}
   if(mode==='story'){if(e.pointerType==='touch')setTouch();storyGo();return}
@@ -1424,9 +1441,11 @@ function draw(){ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,W,H);scene();
       ctx.strokeStyle=on?'#c79a3c':'#5a4a30';ctx.lineWidth=on?2.4:1.4;ctx.beginPath();ctx.moveTo(c.x+8,c.y+300);ctx.lineTo(c.x+8,c.y+70);ctx.quadraticCurveTo(c.x+8,c.y+10,c.x+c.w/2,c.y+6);ctx.quadraticCurveTo(c.x+c.w-8,c.y+10,c.x+c.w-8,c.y+70);ctx.lineTo(c.x+c.w-8,c.y+300);ctx.stroke();
       ctx.fillStyle=on?'#c79a3c':'#5a4a30';ctx.beginPath();ctx.moveTo(c.x+c.w/2,c.y);ctx.lineTo(c.x+c.w/2+5,c.y+8);ctx.lineTo(c.x+c.w/2,c.y+16);ctx.lineTo(c.x+c.w/2-5,c.y+8);ctx.fill();
       ctx.strokeStyle=on?'#8e1b22':'#2a2226';ctx.lineWidth=on?2:1;rr(ctx,c.x,c.y,c.w,c.h,6);ctx.stroke();
-      txt(NUM[i],c.x+22,c.y+328,13,'#7d7566','left');txt(h.name,c.x+c.w/2,c.y+328,18,on?'#f0e6d0':'#c8bfae','center',700);txt(h.sub,c.x+c.w/2,c.y+349,12,'#b86a1e');
+      {const b=SWB(i),hb=!touch&&mouse.x>b.x&&mouse.x<b.x+b.w&&mouse.y>b.y-4&&mouse.y<b.y+b.h+4;ctx.fillStyle='rgba(8,6,10,.85)';rr(ctx,b.x,b.y,b.w,b.h,12);ctx.fill();ctx.strokeStyle=hb||on?'#a07a34':'#4a3e2a';ctx.lineWidth=1.2;rr(ctx,b.x,b.y,b.w,b.h,12);ctx.stroke();
+        ['m','w','d'].forEach((l,k)=>{const bx=b.x+k*b.w/3,act=SEX[i]===k;if(act){ctx.fillStyle='#8e1b22';rr(ctx,bx+3,b.y+3,b.w/3-6,b.h-6,9);ctx.fill()}txt(l,bx+b.w/6,b.y+17,14,act?'#f0e6d0':'#8a8476','center',700)})}
+      txt(NUM[i],c.x+22,c.y+328,13,'#7d7566','left');txt(h.nm[SEX[i]],c.x+c.w/2,c.y+328,18,on?'#f0e6d0':'#c8bfae','center',700);txt(h.sub,c.x+c.w/2,c.y+349,12,'#b86a1e');
       h.info.forEach((l,k)=>txt(l,c.x+c.w/2,c.y+374+k*17,11,on?'#b9b2a4':'#8a8476'));ctx.restore()}
-    ctx.globalAlpha=fa;txt(touch?'Tippe auf einen Jäger':'Klick oder Taste 1–3  ·  Pfeiltasten und Enter  ·  Esc zurück',W/2,548,13,'#7d7566');
+    ctx.globalAlpha=fa;txt(touch?'Tippe auf einen Jäger':'Klick oder Taste 1–3  ·  Pfeile links/rechts und Enter  ·  Pfeile hoch/runter: m / w / d  ·  Esc zurück',W/2,548,13,'#7d7566');
     txt('Die Wahl gilt für den ganzen Durchlauf.',W/2,570,11,'#5f584c');ctx.globalAlpha=1;return}
   if(mode==='juke'){ctx.fillStyle='rgba(3,3,6,.9)';ctx.fillRect(0,0,W,H);
     txt('MUSIKZIMMER',W/2,84,40,'#d8cfba','center',700);ctx.fillStyle='#8e1b22';ctx.fillRect(W/2-120,100,240,2);

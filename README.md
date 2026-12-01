@@ -22,7 +22,8 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 | Bewegen | WASD oder Pfeiltasten |
 | Zielen | Maus |
 | Hieb | Linksklick (oder J) |
-| Ausweichen | Leertaste oder Rechtsklick |
+| Ausweichen (Hellebardier: Eiserne Andacht) | Leertaste oder Rechtsklick |
+| Jäger wählen | Klick, 1–3 oder Pfeiltasten + Enter |
 | Bluttrank | E (oder Q) |
 | Testmenü | T (auf dem Titelbildschirm) |
 | Zurück zum Titel | Esc |
@@ -30,6 +31,10 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 | Grafikstufe | G |
 | Musikzimmer | J (auf dem Titelbildschirm) |
 | Vollbild (AppImage) | F11 |
+
+## Jäger
+
+Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Klinge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei Klingen, Doppelhieb, weite Rolle, weniger Leben) oder **Der Hellebardier** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
 
 ## Inhalt
 

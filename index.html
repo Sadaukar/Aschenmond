@@ -857,12 +857,12 @@ function portrait(i){const sx=SEX[i],key=i*3+sx;if(PORT[key])return PORT[key];PS
 let mode='title',modeT=0,P=null,E=[],SH=[],RG=[],FZ=[],PT=[],wave=0,clearT=0,banner={s:'',t:0},shake=0,hitstop=0,time=0,ash=0,deaths=0,runT=0,bon=0,waitUp=false,cheat=false,fzT=0,ALLY=null,pact=null,NAVA=null,NAVX=null,allyFell=false,allyTg=null,allyDied=false;
 const TS={w:0,ash:0,bon:0,god:false,p2:false,pact:true};
 const HUNTERS=[
-  {spr:'P',name:'Der Aschenjäger',nm:['Der Aschenjäger','Die Aschenjägerin','Aschenjäger:in'],sub:'Knochensäge und Pistole',hp:1,st:1,dmg:1,reach:60,arc:1.15,cost:1,ev:'dodge',dsp:1,dinv:.22,
-    info:['Leben 100 %  ·  Ausdauer 100 %','Säge: mittlere Reichweite','Rolle mit kurzer Unverwundbarkeit','Ausgewogen, für jede Nacht']},
-  {spr:'P2',name:'Die Klingentänzerin',nm:['Der Klingentänzer','Die Klingentänzerin','Klingentänzer:in'],sub:'Zwei Klingen',hp:.95,st:1.05,dmg:.97,reach:50,arc:1.25,cost:1,ev:'dodge',dsp:1.05,dinv:.26,twin:1,
-    info:['Leben 95 %  ·  Ausdauer 105 %','Doppelhieb: rechts, dann links','Kürzer, je Klinge 3 % weniger Schaden','Rolle 5 % weiter, ganz unverwundbar']},
-  {spr:'P3',name:'Der Scharfrichter',nm:['Der Scharfrichter','Die Scharfrichterin','Scharfrichter:in'],sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.05,reach:78,arc:1.15,cost:1.03,ev:'ward',
-    info:['Leben 105 %  ·  Hiebe +3 % Ausdauer','Hellebarde: große Reichweite, +5 %','Kein Ausweichen, dafür Eiserne Andacht:','1,5 s unverwundbar (5 s Abklingzeit)']}];
+  {spr:'P',name:'Der Aschenjäger',nm:['Der Aschenjäger','Die Aschenjägerin','Aschenjäger:in'],sub:'Knochensäge und Pistole',hp:1,st:1,dmg:1.05,reach:60,arc:1.15,cost:1,ev:'dodge',dsp:1,dinv:.22,
+    info:['Leben 100 %  ·  Ausdauer 100 %','Säge: mittlere Reichweite, +5 %','Rolle mit kurzer Unverwundbarkeit','Ausgewogen, für jede Nacht']},
+  {spr:'P2',name:'Die Klingentänzerin',nm:['Der Klingentänzer','Die Klingentänzerin','Klingentänzer:in'],sub:'Zwei Klingen',hp:.95,st:1.05,dmg:.94,reach:50,arc:1.25,cost:1,ev:'dodge',dsp:1.05,dinv:.26,twin:1,
+    info:['Leben 95 %  ·  Ausdauer 105 %','Doppelhieb: rechts, dann links','Kürzer, je Klinge 6 % weniger Schaden','Rolle 5 % weiter, ganz unverwundbar']},
+  {spr:'P3',name:'Der Scharfrichter',nm:['Der Scharfrichter','Die Scharfrichterin','Scharfrichter:in'],sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.15,reach:78,arc:1.15,cost:1.03,ev:'ward',
+    info:['Leben 105 %  ·  Hiebe +3 % Ausdauer','Hellebarde: große Reichweite, +15 %','Kein Ausweichen, dafür Eiserne Andacht:','1,5 s unverwundbar (5 s Abklingzeit)']}];
 let HI=0;try{const j=+localStorage.getItem('aschenmond.jaeger');if(HUNTERS[j])HI=j}catch(_){}let HC=HUNTERS[HI],selI=HI,SEX=[0,1,0];try{const a=JSON.parse(localStorage.getItem('aschenmond.geschlecht')||'null');if(Array.isArray(a)&&a.length===3&&a.every(v=>v===0||v===1||v===2))SEX=a}catch(_){}
 const PMAX=()=>(100+bon)*HC.hp,STMAX=()=>100*HC.st;
 const WAVES=[{lv:1,n:'Die Aschengasse',e:['g','g','g']},{lv:1,n:'Fackeln im Nebel',e:['g','g','t','t']},{lv:1,n:'Der Schlächter',e:['b','g','g','t']},{lv:1,n:'Der Glockenwolf',e:['w'],boss:1},

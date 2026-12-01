@@ -34,7 +34,7 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 
 ## Jäger
 
-Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Klinge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei Klingen, Doppelhieb, weite Rolle, weniger Leben) oder **Der Hellebardier** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
+Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Knochensäge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei blau schimmernde Dolche, Doppelhieb, weite Rolle, weniger Leben) oder **Der Hellebardier** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
 
 ## Inhalt
 

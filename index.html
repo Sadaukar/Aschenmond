@@ -717,16 +717,20 @@ function pBg(g,hue){
 function pFog(g){for(let i=0;i<9;i++){const x=R2(-20,PW+20),y=R2(258,292),r=R2(40,80),q=g.createRadialGradient(x,y,4,x,y,r);q.addColorStop(0,'rgba(170,160,180,.2)');q.addColorStop(1,'rgba(170,160,180,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
   const q=g.createRadialGradient(PW/2,PH/2,90,PW/2,PH/2,230);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=q;g.fillRect(0,0,PW,PH)}
 function pShadow(g,x,w){const q=g.createRadialGradient(x,280,4,x,280,w);q.addColorStop(0,'rgba(0,0,0,.7)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.ellipse(x,280,w,9,0,0,TAU);g.fill()}
-function pDagger(g,c1x,c1y,tx,ty,bx,by,c2x,c2y){const sh=()=>{g.beginPath();g.moveTo(-2.5,8);g.quadraticCurveTo(c1x,c1y,tx,ty);g.lineTo(bx,by);g.quadraticCurveTo(c2x,c2y,-2.5,8)};
-  const mx=(c1x+c2x)/2-1,my=(c1y+c2y)/2,ex=(tx+bx)/2-.5,ey=(ty+by)/2-5,bz=t=>[(1-t)*(1-t)*-1+2*(1-t)*t*mx+t*t*ex,(1-t)*(1-t)*11+2*(1-t)*t*my+t*t*ey];
+function pDagger(g,L){const sh=()=>{g.beginPath();g.moveTo(-3.8,9);g.lineTo(3.8,9);g.lineTo(3.3,L*.62);g.quadraticCurveTo(2.5,L*.9,0,L);g.quadraticCurveTo(-2.5,L*.9,-3.3,L*.62);g.closePath()};
+  const bz=t=>[0,11+t*(L-17)];
+  g.fillStyle=pLG(g,-4,0,4,0,['#d8d0c0','#7a705e','#3a3226']);g.beginPath();g.ellipse(0,-4,2.6,2.8,0,0,TAU);g.fill();
+  g.fillStyle=pLG(g,0,5,0,9,['#c8c2b4','#5a564c']);g.beginPath();g.moveTo(-8,6);g.quadraticCurveTo(0,4.6,8,6);g.lineTo(7,9);g.quadraticCurveTo(0,8,-7,9);g.closePath();g.fill();
   g.save();g.shadowColor='#2f9cff';g.shadowBlur=16;sh();g.fillStyle='rgba(80,160,255,.6)';g.fill();g.shadowBlur=26;g.fill();g.restore();
-  sh();g.fillStyle=pLG(g,-3,0,8,0,['#f4faff','#a8c4e2','#5a7698','#2a3a56']);g.fill();
-  g.save();sh();g.clip();g.shadowColor='#7fd4ff';g.shadowBlur=7;g.strokeStyle='rgba(150,226,255,.95)';g.lineWidth=1.5;g.beginPath();g.moveTo(-1,11);g.quadraticCurveTo(mx,my,ex,ey);g.stroke();
-  g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.55;g.stroke();g.fillStyle='rgba(200,240,255,.9)';for(const t of [.25,.45,.65]){const b=bz(t);g.fillRect(b[0]-.4,b[1]-2,.8,4)}g.restore();
-  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=.6;g.beginPath();g.moveTo(-2,10);g.quadraticCurveTo(c2x-.5,c2y,bx-.4,by-2);g.stroke();
+  sh();g.fillStyle=pLG(g,-4,0,4,0,['#2a3a56','#86a8ce','#f4faff','#a8c4e2','#3a5070']);g.fill();
+  g.save();sh();g.clip();g.fillStyle='rgba(20,30,50,.35)';g.beginPath();g.moveTo(-3.8,9);g.lineTo(0,9);g.lineTo(0,L);g.closePath();g.fill();
+  g.shadowColor='#7fd4ff';g.shadowBlur=7;g.strokeStyle='rgba(150,226,255,.95)';g.lineWidth=1.5;g.beginPath();g.moveTo(0,11);g.lineTo(0,L-6);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.55;g.stroke();g.fillStyle='rgba(200,240,255,.9)';for(const t of [.2,.42,.64]){const b=bz(t);g.fillRect(-1.6,b[1]-.4,3.2,.8)}g.restore();
+  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=.6;g.beginPath();g.moveTo(3.6,10);g.lineTo(3.2,L*.62);g.quadraticCurveTo(2.4,L*.9,.2,L-1);g.stroke();
+  g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=.45;sh();g.stroke();
   g.save();g.globalCompositeOperation='lighter';g.shadowColor='#5ac0ff';g.shadowBlur=6;
   for(let i=0;i<10;i++){const b=bz(R2(.1,1)),x=b[0]+R2(-9,9),y=b[1]+R2(-6,6);g.fillStyle='rgba(150,220,255,'+R2(.35,.85).toFixed(2)+')';g.beginPath();g.arc(x,y,R2(.5,1.4),0,TAU);g.fill()}
-  g.strokeStyle='rgba(120,200,255,.35)';g.lineWidth=.8;for(let i=0;i<3;i++){const b0=bz(R2(.2,.5)),b1=bz(R2(.6,.95));g.beginPath();g.moveTo(b0[0],b0[1]);g.quadraticCurveTo(b0[0]+R2(8,14)*(i%2?1:-1),(b0[1]+b1[1])/2,b1[0]+R2(-3,3),b1[1]);g.stroke()}
+  g.strokeStyle='rgba(120,200,255,.35)';g.lineWidth=.8;for(let i=0;i<3;i++){const b0=bz(R2(.2,.5)),b1=bz(R2(.6,.95)),sd=i%2?1:-1;g.beginPath();g.moveTo(sd*3,b0[1]);g.quadraticCurveTo(sd*R2(9,14),(b0[1]+b1[1])/2,sd*R2(2,5),b1[1]);g.stroke()}
   g.restore()}
 const PDRAW=[
  g=>{/* Der Aschenjäger */pBg(g,'#1e1420');pShadow(g,130,62);
@@ -782,12 +786,10 @@ const PDRAW=[
   pLines(g,'rgba(255,250,240,.2)',.8,[[100,112,94,140,90,160]]);g.restore();pRim(g,[[104,92],[90,120],[84,152]],.55,1.4);
   pFill(g,[[106,98],[96,82],[84,62],[80,40],[94,58],[104,74]],pLG(g,80,40,106,98,['#3a302a','#1a1612']));
   g.fillStyle='#1c1612';g.beginPath();g.ellipse(82,40,5,5,0,0,TAU);g.fill();
-  g.save();g.translate(82,40);g.rotate(-2.3);g.fillStyle='#2a1c12';g.fillRect(-2,-3,4,10);g.fillStyle='#8a8478';g.fillRect(-6,6,12,2.4);
-  pDagger(g,12,40,4,78,1,80,6,40);g.restore();
+  g.save();g.translate(82,40);g.rotate(-2.3);g.fillStyle='#2a1c12';g.fillRect(-2,-3,4,10);pDagger(g,56);g.restore();
   pFill(g,[[152,100],[164,118],[172,150],[180,170],[172,174],[162,152],[154,124]],pLG(g,152,100,180,174,['#3a302a','#1a1612']));
   g.fillStyle='#1c1612';g.beginPath();g.ellipse(176,174,4.6,5,0,0,TAU);g.fill();
-  g.save();g.translate(176,176);g.rotate(2.6);g.fillStyle='#2a1c12';g.fillRect(-2,-3,4,10);g.fillStyle='#8a8478';g.fillRect(-6,6,12,2.4);
-  pDagger(g,10,34,3,62,0,64,5,34);g.restore();
+  g.save();g.translate(176,176);g.rotate(2.6);g.fillStyle='#2a1c12';g.fillRect(-2,-3,4,10);pDagger(g,48);g.restore();
   pFill(g,[[130,30],[150,46],[156,74],[150,96],[110,96],[104,74],[110,46]],pLG(g,104,30,156,96,['#aaa294','#5a544a','#2a2620']));
   pFill(g,[[130,30],[138,22],[136,36]],'#8a8478',false);pRim(g,[[130,30],[110,46],[104,74],[110,96]],.55,1.4);
   g.fillStyle='#08070a';g.beginPath();g.ellipse(130,70,13,16,0,0,TAU);g.fill();
@@ -795,7 +797,7 @@ const PDRAW=[
   g.fillStyle='#0a0808';pPoly(g,[[122,68],[129,69],[128,72],[122,71]]);g.fill();pPoly(g,[[138,68],[131,69],[132,72],[138,71]]);g.fill();
   g.strokeStyle='rgba(60,50,40,.6)';g.lineWidth=.6;g.beginPath();g.moveTo(130,74);g.lineTo(130,84);g.stroke();g.fillStyle='rgba(120,10,16,.6)';g.fillRect(123,72,1,6);
   pFog(g)},
- g=>{/* Der Hellebardier */pBg(g,'#1c160e');pShadow(g,126,70);
+ g=>{/* Der Scharfrichter */pBg(g,'#1c160e');pShadow(g,126,70);
   for(const L of [[106,214,122,278],[134,214,150,278]]){pFill(g,[[L[0],L[1]],[L[2],L[1]],[L[2]+2,L[3]-12],[L[2]+6,L[3]],[L[0]-4,L[3]],[L[0]-1,L[3]-12]],pLG(g,L[0],0,L[2],0,['#2e2a24','#100e0a']),false);
     g.fillStyle='#5a4a30';g.fillRect(L[0]-2,L[1]+44,L[2]-L[0]+4,4)}
   const coat=[[92,100],[164,100],[176,150],[184,210],[188,252]].concat(pTatter(70,188,252,10,12,3)).concat([[70,252],[76,210],[82,150]]);
@@ -829,7 +831,7 @@ const PDRAW=[
   g.fillStyle='#6a1a1e';for(let i=0;i<5;i++){g.beginPath();g.moveTo(194,78);g.quadraticCurveTo(190-i*2,92,186-i*3+R2(-2,2),104);g.lineTo(188-i*3,104);g.quadraticCurveTo(193-i*2,92,196,78);g.fill()}
   g.fillStyle='#1a1612';g.fillRect(122,80,16,18);
   g.fillStyle=pLG(g,116,62,144,94,['#4a3e30','#1a160e']);g.beginPath();g.ellipse(130,76,15,16,0,0,TAU);g.fill();
-  g.fillStyle='#d0c4a8';pSm(g,[[116,74],[144,74],[146,90],[132,96],[114,90]]);g.fill();pLines(g,'rgba(80,64,40,.6)',.7,[[116,80,130,84,144,80],[116,86,130,90,144,86]]);
+  g.fillStyle=pLG(g,116,64,144,96,['#5a4434','#2e2218','#140e0a']);pSm(g,[[117,66],[143,66],[145,80],[140,90],[130,95],[120,90],[115,80]]);g.fill();g.fillStyle=pLG(g,118,80,142,98,['#241a12','#0c0806']);pSm(g,[[116,80],[124,84],[130,83],[136,84],[144,80],[142,92],[134,99],[126,99],[118,92]]);g.fill();pLines(g,'rgba(70,52,36,.6)',.6,[[120,86,121,92,123,96],[126,88,126,94,127,98],[134,88,134,94,133,98],[140,86,139,92,137,96]]);g.strokeStyle='rgba(150,110,80,.35)';g.lineWidth=.6;g.beginPath();g.moveTo(127,77);g.lineTo(130,80);g.lineTo(133,77);g.stroke();
   g.fillStyle='#0a0806';g.fillRect(117,68,26,6);g.fillStyle='rgba(220,170,90,.55)';g.fillRect(121,70,4,1.5);g.fillRect(135,70,4,1.5);
   g.fillStyle=pLG(g,78,50,182,70,['#3a3226','#120e08']);pSm(g,[[76,66],[100,54],[130,50],[160,54],[184,66],[160,72],[130,70],[100,72]]);g.fill();
   pFill(g,[[110,58],[112,36],[130,30],[148,36],[150,58],[130,62]],pLG(g,110,30,150,62,['#4a4030','#1a160e']));g.fillStyle='#6a5030';g.fillRect(110,52,40,4);
@@ -844,7 +846,7 @@ const HUNTERS=[
     info:['Leben 100 %  ·  Ausdauer 100 %','Säge: mittlere Reichweite','Rolle mit kurzer Unverwundbarkeit','Ausgewogen, für jede Nacht']},
   {spr:'P2',name:'Die Klingentänzerin',sub:'Zwei Klingen',hp:.95,st:1.05,dmg:.97,reach:50,arc:1.25,cost:1,ev:'dodge',dsp:1.05,dinv:.26,twin:1,
     info:['Leben 95 %  ·  Ausdauer 105 %','Doppelhieb: rechts, dann links','Kürzer, je Klinge 3 % weniger Schaden','Rolle 5 % weiter, ganz unverwundbar']},
-  {spr:'P3',name:'Der Hellebardier',sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.05,reach:78,arc:1.15,cost:1.03,ev:'ward',
+  {spr:'P3',name:'Der Scharfrichter',sub:'Große Hellebarde',hp:1.05,st:1,dmg:1.05,reach:78,arc:1.15,cost:1.03,ev:'ward',
     info:['Leben 105 %  ·  Hiebe +3 % Ausdauer','Hellebarde: große Reichweite, +5 %','Kein Ausweichen, dafür Eiserne Andacht:','1,5 s unverwundbar (5 s Abklingzeit)']}];
 let HI=0;try{const j=+localStorage.getItem('aschenmond.jaeger');if(HUNTERS[j])HI=j}catch(_){}let HC=HUNTERS[HI],selI=HI;
 const PMAX=()=>(100+bon)*HC.hp,STMAX=()=>100*HC.st;

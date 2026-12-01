@@ -22,7 +22,7 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 | Bewegen | WASD oder Pfeiltasten |
 | Zielen | Maus |
 | Hieb | Linksklick (oder J) |
-| Ausweichen (Hellebardier: Eiserne Andacht) | Leertaste oder Rechtsklick |
+| Ausweichen (Scharfrichter: Eiserne Andacht) | Leertaste oder Rechtsklick |
 | Jäger wählen | Klick, 1–3 oder Pfeiltasten + Enter |
 | Bluttrank | E (oder Q) |
 | Testmenü | T (auf dem Titelbildschirm) |
@@ -34,7 +34,7 @@ Läuft ohne Installation auf gängigen 64-Bit-Distributionen. F11 schaltet Vollb
 
 ## Jäger
 
-Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Knochensäge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei blau schimmernde Dolche, Doppelhieb, weite Rolle, weniger Leben) oder **Der Hellebardier** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
+Zu Beginn wählst du einen von drei Jägern: **Der Aschenjäger** (Knochensäge und Pistole, ausgewogen), **Die Klingentänzerin** (zwei blau schimmernde Dolche, Doppelhieb, weite Rolle, weniger Leben) oder **Der Scharfrichter** (große Reichweite, mehr Schaden und Leben, statt der Rolle 1,5 s Unverwundbarkeit).
 
 ## Inhalt
 

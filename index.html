@@ -1433,7 +1433,7 @@ function draw(){ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,W,H);scene();
     ctx.globalAlpha=.55+.45*Math.sin(time*3);txt(touch?'Tippen, um die Jagd zu beginnen':'Klicken, um die Jagd zu beginnen',W/2,530,18,'#d8cfba');ctx.globalAlpha=1;
     ctx.strokeStyle='#5a5348';ctx.lineWidth=1;rr(ctx,290,548,180,32,5);ctx.stroke();rr(ctx,490,548,180,32,5);ctx.stroke();txt(touch?'Testmenü':'Testmenü  (T)',380,569,13,'#9a9282');txt(touch?'Musikzimmer':'Musikzimmer  (J)',580,569,13,'#9a9282');return}
   if(mode==='select'){ctx.fillStyle='#050407';ctx.fillRect(0,0,W,H);const fa=clamp(modeT*2.5,0,1);ctx.globalAlpha=fa;
-    txt('WÄHLE DEINEN JÄGER',W/2,52,30,'#d8cfba','center',700);ctx.fillStyle='#8e1b22';ctx.fillRect(W/2-150,64,300,2);
+    txt('WER JAGT IN DIESER NACHT?',W/2,52,30,'#d8cfba','center',700);ctx.fillStyle='#8e1b22';ctx.fillRect(W/2-150,64,300,2);
     for(let i=0;i<3;i++){const c=CARD(i),h=HUNTERS[i],hov=!touch&&mouse.x>c.x&&mouse.x<c.x+c.w&&mouse.y>c.y&&mouse.y<c.y+c.h;if(hov)selI=i;const on=selI===i;
       ctx.save();ctx.globalAlpha=fa*(on?1:.72);ctx.fillStyle='#0c0a0e';rr(ctx,c.x,c.y,c.w,c.h,6);ctx.fill();
       ctx.save();ctx.beginPath();ctx.moveTo(c.x+8,c.y+300);ctx.lineTo(c.x+8,c.y+70);ctx.quadraticCurveTo(c.x+8,c.y+10,c.x+c.w/2,c.y+6);ctx.quadraticCurveTo(c.x+c.w-8,c.y+10,c.x+c.w-8,c.y+70);ctx.lineTo(c.x+c.w-8,c.y+300);ctx.closePath();ctx.clip();
@@ -1445,7 +1445,7 @@ function draw(){ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,W,H);scene();
         ['m','w','d'].forEach((l,k)=>{const bx=b.x+k*b.w/3,act=SEX[i]===k;if(act){ctx.fillStyle='#8e1b22';rr(ctx,bx+3,b.y+3,b.w/3-6,b.h-6,9);ctx.fill()}txt(l,bx+b.w/6,b.y+17,14,act?'#f0e6d0':'#8a8476','center',700)})}
       txt(NUM[i],c.x+22,c.y+328,13,'#7d7566','left');txt(h.nm[SEX[i]],c.x+c.w/2,c.y+328,18,on?'#f0e6d0':'#c8bfae','center',700);txt(h.sub,c.x+c.w/2,c.y+349,12,'#b86a1e');
       h.info.forEach((l,k)=>txt(l,c.x+c.w/2,c.y+374+k*17,11,on?'#b9b2a4':'#8a8476'));ctx.restore()}
-    ctx.globalAlpha=fa;txt(touch?'Tippe auf einen Jäger':'Klick oder Taste 1–3  ·  Pfeile links/rechts und Enter  ·  Pfeile hoch/runter: m / w / d  ·  Esc zurück',W/2,548,13,'#7d7566');
+    ctx.globalAlpha=fa;txt(touch?'Tippe auf eine Karte':'Klick oder Taste 1–3  ·  Pfeile links/rechts und Enter  ·  Pfeile hoch/runter: m / w / d  ·  Esc zurück',W/2,548,13,'#7d7566');
     txt('Die Wahl gilt für den ganzen Durchlauf.',W/2,570,11,'#5f584c');ctx.globalAlpha=1;return}
   if(mode==='juke'){ctx.fillStyle='rgba(3,3,6,.9)';ctx.fillRect(0,0,W,H);
     txt('MUSIKZIMMER',W/2,84,40,'#d8cfba','center',700);ctx.fillStyle='#8e1b22';ctx.fillRect(W/2-120,100,240,2);
@@ -1457,7 +1457,7 @@ function draw(){ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,W,H);scene();
     txt('Esc – zurück',W/2,572,12,'#5f584c');return}
   if(mode==='test'){ctx.fillStyle='rgba(3,3,6,.88)';ctx.fillRect(0,0,W,H);
     txt('TESTMENÜ',W/2,92,40,'#d8cfba','center',700);ctx.fillStyle='#8e1b22';ctx.fillRect(W/2-100,108,200,2);
-    [['Abschnitt',172,186],['Asche',252],['Macht',332],['Extras',412],['Jäger',456,262]].forEach(l=>txt(l[0],l[2]||250,l[1],15,'#9a9282','right'));
+    [['Abschnitt',172,186],['Asche',252],['Macht',332],['Extras',412],['Figur',456,262]].forEach(l=>txt(l[0],l[2]||250,l[1],15,'#9a9282','right'));
     txt('Nacht '+WAVES[TS.w].lv+'  ·  '+WAVES[TS.w].n+(WAVES[TS.w].boss?'  (Boss)':''),540,208,13,'#b86a1e');
     for(const b of testBtns()){const hov=!touch&&mouse.x>b.x&&mouse.x<b.x+b.w&&mouse.y>b.y&&mouse.y<b.y+b.h;
       ctx.fillStyle=b.sel?'#3a1216':hov?'#211a1c':'#120f12';rr(ctx,b.x,b.y,b.w,b.h,5);ctx.fill();ctx.strokeStyle=b.sel?'#c0303a':'#5a5348';ctx.lineWidth=hov?2.5:1.5;ctx.stroke();
@@ -1521,7 +1521,7 @@ function draw(){ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,W,H);scene();
     const m=runT/60|0,s=(runT%60|0);txt('Asche  '+ash+'     ·     Macht  +'+bon+' %     ·     Tode  '+deaths+'     ·     Zeit  '+m+':'+(s<10?'0':'')+s,W/2,326,17,'#d8cfba');
     const en=pact===null?[]:pact?[allyDied?'Der Namenlose fiel für einen Preis, den ein anderer zahlte.':'Der Namenlose ging, ohne sich umzusehen.','Die Tochter ist gefallen. Ihre Mutter hat es bemerkt.']:['Du schuldest niemandem etwas.','Die blutrote Nacht merkt sich auch das.'];
     en.forEach((l,i)=>txt(l,W/2,372+i*24,15,'#b86a1e'));
-    if(modeT>.9)txt(touch?'Tippen — noch eine Jagd':'Klick — noch eine Jagd (Jägerwahl)',W/2,en.length?446:380,16,'#9a9282');ctx.globalAlpha=1}}
+    if(modeT>.9)txt(touch?'Tippen — noch eine Jagd':'Klick — noch eine Jagd (neue Wahl)',W/2,en.length?446:380,16,'#9a9282');ctx.globalAlpha=1}}
 
 let last=performance.now();
 function loop(now){const dt=Math.min(.033,Math.max(0,(now-last)/1000));last=now;time+=dt;modeT+=dt;
